@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blue-app"
+version = "0.1.0"
+description = "Blue - iMessage bot framework (clean API inspired by Discord bots)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Mihir Arya", email = "msarya@umich.edu" }, { name = "Rishabh Jhamnani", email = "rishabhjhamnani@gmail.com" }, { name = "Shrey Pandya", email = "smpandya@umich.edu" }]
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.23",
+  "pydantic>=2.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+blue = "blue.cli.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["blue*"]
+exclude = []
+
+
