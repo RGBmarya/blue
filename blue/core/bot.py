@@ -70,7 +70,7 @@ class Bot:
                 logger.debug(f"Received webhook: type={webhook_data.type}")
 
                 # Only process message webhooks
-                if webhook_data.type not in ["message", "updated-message", "new-message"]:
+                if webhook_data.type not in ["message", "new-message"]:
                     logger.debug(f"Ignoring webhook type: {webhook_data.type}")
                     return {"status": "ignored", "reason": "not a message"}
 
@@ -85,7 +85,9 @@ class Bot:
                 # Get chat GUID from different webhook types
                 chat_guid = self._extract_chat_guid(webhook_data)
                 if not chat_guid:
-                    logger.debug("Could not extract chat GUID")
+                    logger.debug(
+                        f"Could not extract chat GUID (webhook type={webhook_data.type}, keys={list(message_data.keys())})"
+                    )
                     return {"status": "ignored", "reason": "no chat guid"}
 
                 # Create Message object
@@ -119,6 +121,18 @@ class Bot:
         # Check for chat object (standard message webhook)
         if message_data.get('chat'):
             return message_data['chat'].get('guid')
+
+        # Some webhook payloads (e.g., updated-message) may include a direct chatGuid
+        if message_data.get('chatGuid'):
+            return message_data.get('chatGuid')
+
+        # Or it may be nested under a message object
+        if isinstance(message_data.get('message'), dict):
+            msg_obj = message_data['message']
+            if msg_obj.get('chatGuid'):
+                return msg_obj.get('chatGuid')
+            if isinstance(msg_obj.get('chat'), dict):
+                return msg_obj['chat'].get('guid')
 
         return None
 
