@@ -105,3 +105,23 @@ blue.egg-info/
 **/.env.local
 
 
+
+# Additional project-specific ignores
+# Credentials/tokens in examples
+examples/**/token.json
+examples/**/credentials.json
+
+# Lint/tool caches
+.ruff_cache/
+
+# pyenv version file
+.python-version
+
+# Explicit egg-info dir (covered by pattern above, kept for clarity)
+blue_app.egg-info/
+
+# Logs and temp
+logs/
+log/
+tmp/
+temp/
